@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reprimand — 이 징계, 절차가 서 있나</title>
+<meta name="description" content="공무원 징계 대장의 시효(성 관련 10년·금품·공금 5년·그 밖 3년), 위원 5인 이상 출석과 과반수 찬성, 출석통지 3일 전, 의결 30·60일과 처분 15일, 징계부가금 5배, 처분사유 설명서와 소청 30일을 행 번호로 짚습니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/reprimand/">
+<meta name="theme-color" content="#f4f1ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reprimand">
+<meta property="og:title" content="이 징계, 절차가 서 있나">
+<meta property="og:description" content="시효 3·5·10년, 5인 이상 출석과 과반수, 30·60일 의결과 15일 처분, 5배 부가금. 징계 대장을 여덟 신호로 견줍니다. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/reprimand/">
+<meta property="og:image" content="https://changgi.github.io/reprimand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reprimand 화면 — 공무원 징계 의결·집행 대장의 여덟 신호 점검">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reprimand — 이 징계, 절차가 서 있나">
+<meta name="twitter:description" content="징계시효, 정족수, 출석통지, 의결·처분 기한, 부가금 5배, 설명서와 소청 30일. 여덟 신호로 징계 대장을 봅니다.">
+<meta name="twitter:image" content="https://changgi.github.io/reprimand/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :root {
+    --paper: #f4f1ec;
+    --paper-2: #e6e0d7;
+    --card: #fdfcf9;
+    --ink: #17181c;
+    --navy: #2a3442;
+    --navy-2: #424e5e;
+    --navy-soft: #dee3e9;
+    --signal: #8c2f39;
+    --signal-soft: #f6e3e3;
+    --ok: #1d4d3e;
+    --ok-soft: #e2eee7;
+  }
+  body {
+    background-image:
+      radial-gradient(1000px 360px at 6% -8%, rgba(42, 52, 66, 0.12), transparent 70%),
+      radial-gradient(760px 320px at 96% 4%, rgba(140, 47, 57, 0.07), transparent 72%),
+      repeating-linear-gradient(0deg, rgba(23, 24, 28, 0.016) 0 1px, transparent 1px 4px);
+  }
+  :focus-visible { outline: 2px solid #8c2f39; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+  #roster .legend li[data-k="watch"] i { background: #424e5e; }
+  #roster .legend li[data-k="tight"] i { background: #8c2f39; }
+  .specimen .mini th, .specimen .mini td { white-space: nowrap; overflow-wrap: normal; }
+  .sec__lede b, .hint b { white-space: nowrap; }
+  .specimen .mini th:nth-child(1), .specimen .mini td:nth-child(1) { width: 38%; }
+  .specimen .mini td:first-child { max-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .specimen .mini th:nth-child(2), .specimen .mini td:nth-child(2) { width: 28%; }
+  .specimen .mini th:nth-child(3), .specimen .mini td:nth-child(3) { width: 34%; }
+  .stackbar { display: flex; gap: 2px; height: 12px; margin: 4px 0 8px; border-radius: 3px; overflow: hidden; background: var(--rule-2); }
+  .stackbar i { display: block; height: 100%; }
+  .stackbar i[data-k="good"] { background: var(--navy); }
+  .stackbar i[data-k="fair"] { background: var(--navy-2); }
+  .stackbar i[data-k="bad"] { background: #97a2af; }
+  .stackbar i[data-k="none"] { background: var(--signal); }
+  .stackkey { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 12px; color: var(--faint); }
+  .stackkey li { display: flex; align-items: center; gap: 5px; }
+  .stackkey i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media (max-width: 640px) {
+    .topbar__inner { gap: 6px 10px; flex-wrap: wrap; padding: 6px 0; }
+    .topnav { flex: 1 1 100%; order: 3; min-width: 0; flex-wrap: wrap; justify-content: flex-start; gap: 0 2px; }
+    .topnav a { padding: 0 6px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+    .specimen .mini { font-size: 12.5px; }
+    .specimen .mini th, .specimen .mini td { white-space: normal; padding: 6px 4px; }
+    .toolbar__right { flex-wrap: wrap; width: 100%; margin-left: 0; }
+    .segmented { flex-wrap: wrap; border-radius: 16px; max-width: 100%; }
+    .specimen .mini th:nth-child(1), .specimen .mini td:nth-child(1) { width: 36%; }
+    .specimen .mini th:nth-child(2), .specimen .mini td:nth-child(2) { width: 30%; }
+    .specimen .mini th:nth-child(3), .specimen .mini td:nth-child(3) { width: 34%; }
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Reprimand","alternateName":"이 징계, 절차가 서 있나","url":"https://changgi.github.io/reprimand/","description":"공무원 징계 대장의 시효·정족수·출석통지·의결과 처분 기한·징계부가금 5배·처분사유 설명서와 소청 30일을 행 번호로 짚는 정적 도구. 대장은 전송되지 않습니다.","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["ko","en"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"송창기","url":"https://changgi.archives.ai.kr/"}}
+</script>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">징계 대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Reprimand 홈">
+      <span class="brand__mark" aria-hidden="true">RP</span>
+      <span class="brand__name"><b>Reprimand</b><span>징계 의결·집행</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대장</a>
+      <a href="#scorecard">판정</a>
+      <a href="#roster">사건별</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">기준</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">A sanction is a procedure before it is a penalty</p>
+      <h1 id="hero-title">이 징계,<br>절차가 서 있나</h1>
+      <p class="lede">징계는 사유가 있어도 절차가 서지 않으면 흔들립니다. 시효는 사유가 성 관련이면 10년, 금품·향응이나 공금 횡령·유용이면 5년, 그 밖이면 3년이고, 그 기간이 지나면 의결을 요구할 수 없습니다. 징계위원회는 위원 5인 이상이 출석하고 출석위원 과반수가 찬성해야 하며, 출석통지서는 개최일 3일 전까지 닿아야 합니다. 의결은 요구서를 받은 날부터 30일(중앙징계위원회는 60일) 안에, 처분은 의결서를 받은 날부터 15일 안에 해야 하고, 처분사유 설명서를 교부해야 소청 30일이 시작됩니다. 금품·공금 비위에는 대상액의 5배 안에서 부가금을 의결합니다. 이 도구는 징계 대장을 이 기간과 정족수에 견주어, 어긋난 사건을 행 번호로 먼저 짚습니다. 의결 전에, 또는 감사 지적을 받기 전에 한 번 돌려 보세요. 대장은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 점검하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">점검 기준</a>
+      </div>
+      <ul class="proof">
+        <li><b>12</b><span>표본 사건</span></li>
+        <li><b>8</b><span>점검 신호</span></li>
+        <li><b>23</b><span>대장 항목</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 징계 대장 점검 요약">
+      <div class="specimen__head">
+        <b>표본 · 가상 징계 사건 12건</b>
+        <span>12행 · 23열</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">B</span>
+          <span class="specimen__num">83.8</span>
+          <span class="specimen__unit">/ 100<br>지적 14건</span>
+        </div>
+        <div class="stackbar" role="img" aria-label="사건별 판정 분포 — 정상 6 · 시효와 절차 3 · 징계와 기한 2 · 식별과 기록 1">
+          <i data-k="good" style="width:50%"></i>
+          <i data-k="fair" style="width:25%"></i>
+          <i data-k="bad" style="width:16.7%"></i>
+          <i data-k="none" style="width:8.3%"></i>
+        </div>
+        <ul class="stackkey">
+          <li><i style="background:#2a3442"></i>정상</li>
+          <li><i style="background:#424e5e"></i>시효·절차</li>
+          <li><i style="background:#97a2af"></i>징계·기한</li>
+          <li><i style="background:#8c2f39"></i>식별·기록</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>사건</th><th>판정</th><th>맞지 않는 자리</th></tr></thead>
+          <tbody>
+            <tr><td>김시효 · 감사담당관</td><td>징계시효 만료</td><td>3년 지나 5년 뒤 요구</td></tr>
+            <tr><td>이정족 · 기록관리과</td><td>정족수 미달</td><td>위원 4명 출석 (5인 필요)</td></tr>
+            <tr><td>박부가 · 재정과</td><td>부가금 5배 초과</td><td>1,500만 원 / 한도 1,000만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>시효 만료 <b>1</b></span><span>정족수 미달 <b>1</b></span><span>부가금 초과 <b>1</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대장</p>
+      <h2 id="input-title">사건 한 건에 한 줄이면 됩니다</h2>
+      <p class="sec__lede">머리글 한 줄과 사건 한 건당 한 줄입니다. 쉼표와 탭을 모두 받고, 엑셀에서 복사한 징계 대장을 붙여넣어도 됩니다. 비위유형은 “성희롱·성폭력·성매매·금품·향응·공금 횡령·유용·기타”처럼 적습니다 — 유형이 시효(10·5·3년)와 부가금 대상을 가릅니다. 징계위원회는 “보통” 또는 “중앙”으로 적고, 위원수·출석위원·찬성을 숫자로 적습니다. 출석통지일과 개최일, 의결요구일·의결일·처분일을 넣으면 3일·30일·60일·15일을 각각 셉니다. 부가금은 대상액과 의결한 부가금을 함께 적어 5배를 넘는지 봅니다. 날짜는 2026-10-01 형식이 가장 안전합니다. 대장은 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>징계 의결·집행 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 어긋난 징계 대장</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 맞게 선 대장</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">점검하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">징계 의결·집행 대장</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">머리글 예 — 사건번호, 대상자, 소속, 직급, 징계사유, 비위유형, 사유발생일, 의결요구일, 징계위원회, 위원수, 출석위원, 찬성, 출석통지일, 개최일, 의결일, 징계종류, 처분일, 설명서교부일, 소청청구일, 부가금대상액, 징계부가금, 증빙, 비고. 열 이름이 조금 달라도 알아보고, 없는 열은 건너뜁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 대장은 그 기간을 지켰는가</h2>
+      <p class="sec__lede">여덟 신호는 각각 다른 자리를 봅니다. 사건·식별은 사건번호와 대상자로 특정할 수 있는가, 징계사유·비위는 사유와 유형·발생일이 있는가, 징계시효는 요구일이 3·5·10년 안인가, 위원회 절차는 출석통지 3일 전·위원 5인 이상·과반수 찬성인가, 징계 종류·부가금은 법 제79조의 여섯 가운데 하나이고 부가금이 5배 안인가, 의결·처분 기한은 30·60일과 15일 안인가, 설명서·소청은 처분사유 설명서가 교부되고 소청이 30일 안인가, 증빙·기록은 조사보고서·회계장부가 붙었는가입니다. 각 신호는 그 신호에 걸린 행의 비율만큼 점수를 잃습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>대장 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="roster" class="sec" aria-labelledby="roster-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 사건별</p>
+      <h2 id="roster-title">어느 사건부터 다시 볼까</h2>
+      <p class="sec__lede">막대 하나가 사건 한 건이고, 길이는 그 행에 식별·사유·시효·절차·징계·기한·설명서·증빙이 얼마나 붙었는지입니다. 점수가 낮은 행은 “아직 절차 점검을 통과하지 못한 사건”입니다. 시효가 지난 사건과 정족수가 서지 않은 사건부터 손대면, 의결을 다시 해야 하는 사건과 기록만 고칠 사건을 나눌 수 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>행별 완성도</h3><span class="panel__note" id="map-note">—</span></div>
+      <div class="sbar" id="row-chart" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>90점 이상</li>
+        <li data-k="watch"><i></i>75–90점</li>
+        <li data-k="tight"><i></i>75점 미만</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-rows">0</b><span>사건</span></li>
+        <li><b id="k-overdue">—</b><span>시효 만료</span></li>
+        <li><b id="k-work">—</b><span>정족수 미달</span></li>
+        <li><b id="k-path">—</b><span>부가금 초과</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>사건·시효·징계</h3>
+        <div class="toolbar__right">
+          <div class="segmented" role="group" aria-label="문제 유형 필터">
+            <button class="seg2" data-code="all" aria-pressed="true" type="button">전체</button>
+            <button class="seg2" data-code="identity" aria-pressed="false" type="button">사건·식별</button>
+            <button class="seg2" data-code="cause" aria-pressed="false" type="button">사유·비위</button>
+            <button class="seg2" data-code="limitation" aria-pressed="false" type="button">시효</button>
+            <button class="seg2" data-code="procedure" aria-pressed="false" type="button">절차</button>
+            <button class="seg2" data-code="decision" aria-pressed="false" type="button">징계·부가금</button>
+            <button class="seg2" data-code="timing" aria-pressed="false" type="button">기한</button>
+          </div>
+          <span class="panel__note" id="ident-note">—</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="ident-table">
+          <thead><tr><th>사건</th><th>시효</th><th>의결 · 처분</th><th>부가금</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="ident-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번에 바꿀 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 시효가 지난 사건은 요구 자체를 다시 보고, 감사원 조사·수사로 멈춘 기간이 있었는지 종료 통보일을 확인합니다. 정족수가 서지 않은 사건은 위원 구성과 표결 기록을 다시 맞추고, 부가금이 5배를 넘은 사건은 대상액과 의결 금액을 다시 계산합니다. 의결·처분이 늦은 사건은 늦은 날수와 사유를 비고에 남기고, 설명서가 없는 사건은 처분과 함께 교부했는지 확인하세요. 고친 뒤 같은 대장을 다시 넣어 점수와 지적 수가 어떻게 움직이는지 남기세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">몇 건 가운데 몇 건인지, 어떤 기간과 정족수로 보았는지를 함께 적습니다. 이 보고서는 징계 양정의 적정성이나 대상자의 책임을 판정하지 않고, 의결과 처분을 다시 볼 자리를 정리할 뿐입니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-txt" type="button">TXT 저장</button>
+        <button class="btn small ghost" id="export-json" type="button">JSON 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 기준</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>징계시효는 비위가 가른다</h3>
+        <p>「국가공무원법」 제83조의2①은 징계의결 요구의 시효를 정합니다 — 성매매 금지행위·성폭력범죄·아동청소년 대상 성범죄·성희롱은 10년, 제78조의2① 각 호(금품·향응, 예산·기금·국고금·보조금·국유·공유재산의 횡령·배임·절도·사기·유용)는 5년, 그 밖의 사유는 3년입니다. 같은 조②는 감사원 조사·수사로 절차를 진행하지 못해 기간이 지나거나 1개월 미만으로 남으면 조사·수사 종료 통보를 받은 날부터 1개월이 지난 날에 끝나는 것으로 봅니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>5인 이상, 과반수, 사흘 전</h3>
+        <p>「공무원 징계령」 제12조①은 위원 5인 이상의 출석과 출석위원 과반수의 찬성으로 의결하도록 정합니다. 제10조①은 개최일 3일 전까지 출석통지서가 도달하게 하고, 제9조①은 요구서를 접수한 날부터 30일(중앙징계위원회는 60일) 안에 의결하도록 정합니다. 제19조①은 처분권자가 의결서를 받은 날부터 15일 안에 징계처분을 하고 처분사유 설명서를 교부하도록 정합니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>여섯 가지 징계, 다섯 배 부가금, 서른 날 소청</h3>
+        <p>법 제79조의 징계는 파면·해임·강등·정직·감봉·견책 여섯입니다. 제78조의2는 금품·향응 수수와 공금 횡령·유용에 대해 취득·제공한 금전이나 재산상 이익의 5배 내에서 징계부가금을 부과하도록 정합니다. 제76조①은 처분사유 설명서를 받은 날부터 30일 안에 소청심사를 청구할 수 있게 하고, 「행정소송법」 제20조는 소청 결정서를 송달받은 날부터 90일 안에 행정소송을 제기할 수 있게 합니다. 지방공무원·교원·군인·경찰·소방은 근거 법령과 기간이 다를 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a3442" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>낮은 점수는 “이 대장은 아직 징계 절차 점검을 통과하지 못했다”는 뜻입니다. 징계 양정의 적정성이나 대상자의 책임에 대한 판단이 아니며, 징계위원회의 의결이나 법원의 판단을 대신하지 않습니다. 기관의 규정이 다른 기간을 두면 그 값이 우선입니다. 이 페이지는 감사나 인사 평가가 아닙니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Reprimand</strong>
+        <p>공무원 징계 대장을 여덟 신호와 견주어, 징계시효·정족수·출석통지·의결과 처분 기한·부가금 5배·설명서와 소청의 어긋난 자리를 행 번호로 짚는 정적 페이지입니다. 대장을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/reprimand">GitHub 저장소</a>
+        <a href="https://github.com/changgi/reprimand/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/reprimand/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">점검 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#e6e0d7;color:#2a3442">이 도구는 브라우저에서 징계 대장을 점검합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261210a"></script>
+</body>
+</html>
