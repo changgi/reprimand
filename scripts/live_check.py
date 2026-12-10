@@ -44,7 +44,7 @@ def main() -> int:
         check("h1 하나", page.locator("h1").count() == 1)
         check("표본 점수 83.8", page.inner_text("#score") == "83.8", page.inner_text("#score"))
         check("등급 B", page.inner_text("#grade") == "B", page.inner_text("#grade"))
-        check("입력 상태", "직원 12명" in page.inner_text("#input-status"), page.inner_text("#input-status"))
+        check("입력 상태", "사건 12건" in page.inner_text("#input-status"), page.inner_text("#input-status"))
         check("발견 14건", page.locator("#findings li").count() == 14, str(page.locator("#findings li").count()))
         check("여덟 신호 막대", page.locator("#axis-bars .axis").count() == 8)
         check("행 막대 12", page.locator("#row-chart .srow").count() == 12)
